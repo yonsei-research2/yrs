@@ -1,0 +1,16 @@
+[
+    {
+        "issue":  6,
+        "published":  "2026.12.",
+        "path":  "06/",
+        "detail":  "06/detail.html",
+        "series":  "Horizon Europe",
+        "title":  "Korea in Horizon Europe",
+        "subtitle":  "넓어진 유럽 연구 무대, 2028년을 향한 준비는 지금부터",
+        "description":  "한국의 준회원국 가입으로 확대된 유럽 공동연구의 기회! EU 최대 연구지원 프로그램인 Horizon Europe의 주요 내용과 우리나라의 참여 현황을 살펴봅니다.",
+        "stats":  [["한국 참여 과제", "66개"], ["EU 지원금", "2,068만 유로"], ["참여 한국 대학", "25곳"]],
+        "period":  "2025–2027 시작 과제",
+        "extracted":  "2026-12-11",
+        "source":  "CORDIS, Horizon Dashboard"
+    }
+]
