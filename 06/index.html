@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizon Europe 한국 스냅샷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a one-page research snapshot, read in ten seconds, numbers over words
+   IDEA a zoom lens: the whole Horizon Europe field, Korea's tiny square, then Korea's universities by field
+   PICTURE three linked panels: area square with Korea's slice, a 61-dot grid of Korean projects, a university x field heatmap
+   COLOUR EU blue #003399 field, white panels, star yellow #ffcc00 marks Korea everywhere, grey for the rest
+   TYPE Noto Sans KR 900 numbers, 500 labels
+   LAYOUT poster column max 1080px: masthead, row of panel 1 and 2 joined by a zoom line, panel 3 full width, footer link; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f8,#070b19);--card:light-dark(#ffffff,#0f1631);--ink:light-dark(#111a33,#e8ecf8);--mute:light-dark(#5a6480,#9aa4c2);--line:light-dark(#dfe3ee,#262f4d);--eu:light-dark(#003399,#7d9bff);--field:#003399;--star:#ffcc00;--off:light-dark(#d5dae6,#2a3355);--ys:light-dark(#0a74d6,#6cb8ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.poster{max-width:1080px;margin:0 auto;padding:clamp(12px,3vw,32px) max(3vw,12px)}
+.mast{background:var(--field);color:#fff;border-radius:14px 14px 0 0;padding:clamp(20px,3.5vw,36px);position:relative;overflow:hidden}
+.eus{display:inline-block;width:1.6em;height:1.6em;vertical-align:-.42em;margin-left:.2em}
+.mlogo{position:absolute;right:clamp(16px,3vw,32px);top:clamp(16px,2.6vw,26px);height:38px;width:auto;z-index:1}@media (max-width:640px){.mlogo{position:static;display:block;height:30px;margin-bottom:12px}}
+.kick{font-size:14px;font-weight:500;color:#c9d6ff;margin:0 0 6px}
+h1{margin:2px 0 0;font-weight:700;font-size:clamp(17px,2.2vw,22px);line-height:1.2;color:#dce4ff;letter-spacing:-.02em;max-width:14em;position:relative;text-wrap:balance}
+h1 em{font-style:normal;color:var(--star)}
+.kick{font-size:clamp(15px,1.8vw,19px);font-weight:700;color:#c9d6ff;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;position:relative}
+.kick .org{font-size:.78em;font-weight:500;color:#dce4ff}
+.sub{margin:4px 0 0;font-weight:900;font-size:clamp(26px,4.2vw,44px);line-height:1.2;position:relative;color:#fff}
+.sub em{font-style:normal;color:var(--star)}
+.src{margin:-8px 0 -10px;font-size:12.5px;color:var(--mute);opacity:.8}
+.steps{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:#dce4ff;position:relative}
+.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--star);color:#111a33;font-size:13px;margin-right:6px}
+.body{background:var(--card);border-radius:0 0 14px 14px;padding:clamp(16px,3vw,32px);display:grid;gap:clamp(18px,3vw,28px)}
+.tier{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr);align-items:stretch}
+.panel{border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.ph{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px}
+.ph b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--eu);color:#fff;font-size:13px;flex:none}
+:root[data-theme=dark] .ph b{color:#0b1022}
+.big{font-weight:900;font-size:clamp(34px,5vw,54px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.hl .big{font-size:clamp(24px,3vw,32px);line-height:1.1}.hl .big small{font-size:.45em;margin-left:3px}
+.big small{font-size:.42em;font-weight:700;margin-left:4px;color:var(--mute)}
+.big.k{color:var(--eu)}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.minis div{background:var(--bg);border-radius:8px;padding:8px 10px}
+.minis b{display:block;font-size:20px;font-weight:900;white-space:nowrap}
+.minis span{font-size:13px;color:var(--mute)}
+.fig{position:relative;flex:1;min-height:220px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.zoom{position:relative}
+.zoom svg{position:absolute;inset:0;width:100%;height:100%}
+.dots{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;margin:4px 0;max-width:420px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--off)}
+.dots i.u{background:var(--star)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.shift{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;font-size:13px;color:var(--mute)}
+.shift .bar{display:flex;height:14px;border-radius:3px;overflow:hidden;gap:2px}
+.shift .bar i{display:block;height:100%}
+.cmp{display:grid;gap:5px}
+.cr{display:grid;grid-template-columns:5em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:13px}
+.cr span:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.cr .t{height:12px;border-radius:0 3px 3px 0;background:var(--off)}
+.cr.k .t{background:var(--star)}
+.cr.k span{font-weight:700;color:var(--ink)}
+.t3{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.t3top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end;margin-bottom:12px}
+.hm{display:grid;grid-template-columns:9em repeat(5,minmax(0,1fr)) 3em;gap:4px;font-size:13px}
+.hm .h{font-weight:700;text-align:center;color:var(--mute);font-size:12.5px;line-height:1.25;align-self:end;padding-bottom:4px}
+.hm .r{font-weight:700;align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm .c{border-radius:6px;display:grid;place-items:center;min-height:38px;font-weight:900;font-size:15px;font-variant-numeric:tabular-nums}
+.hm .n{align-self:center;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.hm .tot{font-weight:900;text-align:center;font-size:15px;padding-top:4px;border-top:2px solid var(--ink)}
+.ys{color:var(--eu)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.notice{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);line-height:1.6}.notice b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:4px}.notice ol{margin:0;padding-left:1.3em}.notice .lib{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px;text-align:center}.notice .lib img{height:46px;width:auto}.notice .lib p{margin:0;font-size:12px}
+.lf{border-radius:0 0 14px 14px;overflow:hidden}
+.lf-top{display:flex;align-items:center;gap:16px;background:#ececec;padding:14px clamp(16px,3vw,28px);font-size:12px;color:#222}
+.lf-txt{flex:1;min-width:0}.lf-txt p{margin:0 0 3px}.lf-txt span{margin-right:18px;white-space:nowrap}.lf-txt span.w{white-space:normal;margin-right:0}
+.lf-go{display:flex;align-items:center;gap:8px;text-decoration:none;color:#d62828;font-weight:800;font-size:12px;line-height:1.3;flex:none}.lf-go svg{width:60px;height:38px}.lf-go:hover span{text-decoration:underline}
+.lf-bar{display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px 20px;background:#0b2a6b;color:#fff;padding:10px 16px;font-size:14px;font-weight:700}
+.lf-bar span{display:inline-flex;align-items:center;gap:8px}.lf-bar i{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#fff;color:#0b2a6b;align-items:center;justify-content:center}.lf-bar i svg{width:16px;height:16px}
+.go{display:inline-flex;align-items:center;gap:8px;background:var(--field);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:12px 20px;border-radius:999px;min-height:44px}
+.go:hover,.go:focus-visible{background:#00287a;outline:3px solid var(--star);outline-offset:2px}
+.line1{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:12px 24px;align-items:end;padding:4px 0 6px;border-bottom:1px solid var(--line)}
+.line1 b{display:block;font-weight:900;font-size:clamp(26px,3.6vw,40px);line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.line1 b small{font-size:.45em;font-weight:700;color:var(--mute);margin-left:3px}
+.line1 span,.minis span{font-size:13px;color:var(--mute)}
+.line1 .money b{color:var(--eu)}
+.reg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.reg div{background:var(--bg);border-radius:8px;padding:8px 10px;border-top:4px solid var(--c)}
+.reg b{display:block;font-size:22px;font-weight:900;line-height:1.1}
+.reg span{display:block;font-size:12.5px;color:var(--mute);line-height:1.3}
+.regbar{display:flex;height:26px;border-radius:6px;overflow:hidden;gap:2px}
+.regbar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:#fff;background:var(--c);white-space:nowrap;overflow:hidden}
+.pil{display:flex;flex-direction:column;gap:6px;margin:0 0 18px}.pil .rb i{color:#111a33}
+.dn{display:flex;align-items:center;gap:16px}.dn svg{width:72px;height:72px;flex:none}.dn ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px;color:var(--mute)}.dn li{display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:6px;align-items:center}.dn li i{width:11px;height:11px;border-radius:50%}@media (min-width:641px){.dn li{grid-template-columns:12px auto auto!important;column-gap:8px!important}}.krr .lg.rl{gap:6px 22px}.krr .lg.rl>span{display:flex;align-items:flex-start}.krr .lg.rl>span>i{margin-top:4px;flex:none}.krr .lg.rl b{display:block;font-weight:700;color:var(--ink)}.krr .lg.rl small{display:block;font-size:12px}@media (max-width:640px){.dn li b{grid-column:2}}.dn li b{color:var(--ink);font-size:14px;font-weight:900}
+.krgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 28px}
+.krl,.krr{display:flex;flex-direction:column;gap:10px}
+.krl,.krr{justify-content:flex-start}.krl{grid-column:1/-1}
+.hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin:4px 0 14px}
+.hl>div{display:flex;flex-direction:column;gap:4px;border-left:4px solid var(--star);padding-left:12px}
+.hl span{font-size:13.5px;color:var(--mute)}
+@media(max-width:480px){.hl{grid-template-columns:minmax(0,1fr)}}
+.pb{display:grid;gap:6px}
+.pr{display:grid;grid-template-columns:22em minmax(0,1fr);gap:8px;align-items:center;font-size:13.5px}
+.pr .n{font-weight:700;white-space:nowrap}
+.pr .t{display:flex;white-space:nowrap;align-items:center;gap:6px;font-weight:900;font-size:14px}
+.pr .t i{display:block;height:20px;border-radius:0 4px 4px 0;background:var(--eu)}
+.pr.p2 .t i{background:var(--star)}
+.pr .s{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.pr.p2 .s{color:var(--ink)}
+.ub{display:flex;height:26px;border-radius:6px;overflow:hidden;gap:2px}
+.ub i{display:flex;align-items:center;padding-left:8px;background:var(--star);color:#111a33;font-style:normal;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.ub i.o{background:var(--off);color:var(--ink)}
+.pd{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 2px}
+.pcol{position:relative;background:var(--bg);border-radius:16px;padding:12px 14px 82px;display:flex;flex-direction:column;gap:3px}
+.pcol.k{background:color-mix(in srgb,var(--star) 22%,var(--card))}
+.pcol small,.pbase small{font-size:11.5px;font-weight:700;color:var(--mute)}
+.pcol b{font-size:13.5px;line-height:1.3;font-weight:900}
+.pcol span,.pbase span{font-size:12px;color:var(--mute);line-height:1.35;word-break:keep-all}
+.pcol em{position:absolute;top:10px;right:12px;font-style:normal;font-weight:900;font-size:20px;line-height:1;color:var(--eu)}
+.pcol.k em{color:var(--ink)}
+.pcol em i,.pbase em i{font-style:normal;font-size:11.5px;color:var(--mute);margin-left:1px}
+.pcol b,.pcol small{padding-right:2.6em}
+.pbase{position:absolute;left:10px;right:10px;bottom:14px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;text-align:center;gap:2px 10px;background:#fff;border:1.5px dashed color-mix(in srgb,var(--eu) 45%,transparent);border-radius:999px;padding:4px 16px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.pbase b{display:inline;font-size:12.5px;font-weight:900;margin:0}
+.pbase em{font-style:normal;font-weight:900;font-size:17px;color:var(--eu);white-space:nowrap;flex:none}
+.pbase .pbd{flex-basis:100%;font-size:11.5px;font-weight:400;color:var(--mute);opacity:.85;line-height:1.3}.pbase .pbx{font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+.pbase>div{flex:0 1 auto;text-align:center;line-height:1.4;word-break:keep-all;text-wrap:balance}
+@media(max-width:520px){.pd{grid-template-columns:minmax(0,1fr)}.pcol{padding-bottom:14px}.pbase{position:static;border-radius:16px}}
+.why{margin:0 0 12px;font-size:15.5px;line-height:1.65;color:var(--ink);text-wrap:pretty}
+.why b{font-weight:900;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--star) 70%,transparent) 62%);padding:0 2px}
+.kf{display:flex;flex-direction:column;gap:8px}
+.kfh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.kfh{margin-bottom:12px}.kfh b{font-size:18px;font-weight:900}
+.kfh span{font-size:13px;color:var(--mute)}
+.kfr{display:grid;gap:7px}
+.kr{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,1.15fr);gap:10px;align-items:center;font-size:13.5px}
+.kr .n{font-weight:700;white-space:nowrap}
+.kr .b{display:flex;align-items:center;gap:6px}
+.kr .bar{display:flex;height:20px;gap:2px}
+.kr .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;min-width:0}
+.kr .bar i.u{background:var(--star);color:#111a33;border-radius:0}
+.kr .bar i.o{background:var(--eu);color:#fff;border-radius:0 4px 4px 0}
+.kr .b b{font-weight:900;font-size:14px}
+.kr .e{font-size:12.5px;color:var(--mute);line-height:1.35}
+.kfc{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;line-height:1.45}
+.kfc .l{font-weight:700;color:var(--ink);white-space:nowrap}
+.kfc span:last-child{color:var(--mute)}
+.intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ib{background:var(--bg);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.ib.k{background:var(--field);color:#fff}
+.it{font-weight:900;font-size:15.5px}
+.iv{font-weight:900;font-size:clamp(24px,3vw,32px);line-height:1.1;color:var(--eu);white-space:nowrap}
+.ib.k li{word-break:keep-all}.ib.k .it{font-size:14px}.ib.k .iv{color:var(--star);font-size:clamp(20px,2.4vw,25px)}
+.iv small{font-size:.45em;font-weight:700;margin-left:3px;color:var(--mute)}
+.ib.k .iv small{color:#c9d6ff}
+.ib p{margin:2px 0 0;font-size:13.5px;line-height:1.55;text-wrap:pretty}
+.ib ul{list-style:none;margin:4px 0 0;padding:0;font-size:13px;line-height:1.5}
+.ib li{padding-left:10px;position:relative}.ib li b{white-space:nowrap}.ib li+li{margin-top:2px}
+.ib li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
+.ifact{font-size:12.5px!important;color:var(--mute);border-top:1px dashed var(--line);padding-top:6px;margin-top:4px!important}.ifact b{color:var(--ink)}@media(max-width:560px){.intro{grid-template-columns:minmax(0,1fr)}}@media(max-width:900px){.ib{padding:12px}.iv{font-size:24px}.ib p{font-size:13px}}
+.krw{font-weight:900;font-size:16px;color:var(--ink)}
+.ib.k .krw{color:#fff}
+.won{font-style:normal;font-weight:700;color:var(--ink)}
+.cont{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;font-size:13.5px;color:var(--mute);padding-top:2px}
+.cont .cl{font-weight:700;color:var(--ink)}
+.cont b{color:var(--ink);font-weight:900;font-size:15px}
+.cont .eu b{color:var(--eu);font-size:20px}
+.minis.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.minis b small{font-size:.6em;font-weight:700;color:var(--mute);margin-left:2px}
+.krr .rb{width:100%}.rb{display:flex;height:26px;gap:2px;border-radius:6px;overflow:hidden}
+.rb i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden}
+.pt{border:2px solid var(--star);border-radius:10px;padding:10px 12px;background:color-mix(in srgb,var(--star) 10%,var(--card))}
+.pth{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:14.5px}
+.pth .star{color:var(--star);font-size:18px;line-height:1;-webkit-text-stroke:.5px var(--ink)}
+.ku{margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);font-size:13px;font-weight:700}
+.ku span{display:block;font-size:11.5px;font-weight:500;color:var(--mute)}
+.kb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kbx{background:var(--bg);border-radius:10px;padding:12px 14px;border-top:4px solid var(--star);display:flex;flex-direction:column;gap:6px}
+.kt{display:flex;align-items:center;gap:6px;font-weight:900;font-size:15.5px}
+.kt span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--card);font-size:12px}
+.kn{font-weight:900;font-size:30px;line-height:1;color:var(--eu)}
+.kn small{font-size:13px;font-weight:700;color:var(--mute);margin-left:3px}
+.kbx .bar{display:flex;height:18px;gap:2px}
+.kbx .bar i{display:flex;align-items:center;padding-left:6px;font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden}
+.kbx .bar i.u{background:var(--star);color:#111a33}
+.kbx .bar i.o{background:var(--eu);color:#fff;border-radius:0 4px 4px 0}
+.kbx p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink);text-wrap:pretty}
+@media(max-width:640px){.kb{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.kb{grid-template-columns:minmax(0,1fr)}}
+.minis .money b{color:var(--eu);font-size:clamp(17px,2vw,21px)}
+@media(max-width:900px){.reg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.krgrid{grid-template-columns:minmax(0,1fr)}.line1{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.kr{grid-template-columns:6.5em minmax(0,1fr)}.kr .e{grid-column:1/-1;margin-top:-4px}}
+@media(max-width:480px){.reg{grid-template-columns:repeat(2,minmax(0,1fr))}.regbar i span{display:none}}
+@media(max-width:760px){.panel{padding:14px}.hm{grid-template-columns:5.4em repeat(5,minmax(0,1fr)) 2.4em}.hm .h{font-size:11.5px}}
+@media(max-width:420px){.minis b{font-size:17px}.dots{gap:3px}}
+
+.kbx{position:relative}
+.kic{position:absolute;top:12px;right:12px;width:30px;height:30px;fill:none;stroke:var(--eu);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.kbx .kt{padding-right:34px}
+button.kn{all:unset;cursor:pointer;font-weight:900;font-size:30px;line-height:1;color:var(--eu);border-bottom:2px dotted color-mix(in srgb,var(--eu) 45%,transparent);align-self:flex-start}
+button.kn:hover,button.kn:focus-visible{border-bottom-style:solid;outline:none}
+button.kn small{font-size:13px;font-weight:700;color:var(--mute);margin-left:3px}
+.krb{display:flex;height:16px;gap:2px;border-radius:4px;overflow:hidden}
+.krb i,.krl2 i{font-style:normal}
+.krb i{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.krb .p,.krl2 i.p{background:var(--eu);color:#fff}.krb .t,.krl2 i.t{background:var(--mute);color:#fff}.krb .a,.krl2 i.a{background:var(--off);color:var(--ink)}
+.krl2{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mute);margin:0 0 8px}
+.krl2 i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.krl2 .hint{flex-basis:100%;font-size:12px}
+#fdlg{border:none;border-radius:14px;padding:0;width:min(640px,92vw);max-height:84vh;color:var(--ink);background:var(--card)}
+#fdlg::backdrop{background:rgba(10,20,50,.45)}
+#fdlg header{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--field);color:#fff;position:sticky;top:0}
+#fdlg header b{font-size:17px}#fdlg header span{font-size:13px;color:#c9d6ff}
+#fdlg header button{all:unset;cursor:pointer;margin-left:auto;font-size:22px;line-height:1;padding:2px 6px}
+#fdlg ol{list-style:none;margin:0;padding:6px 18px 16px}
+#fdlg li{padding:10px 0;border-bottom:1px solid var(--line)}
+#fdlg li:last-child{border-bottom:none}
+#fdlg .pa{font-weight:900;color:var(--eu);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--eu) 40%,transparent)}#fdlg .pa::after{content:"\2197";display:inline-block;margin-left:3px;font-size:.85em;font-weight:700}#fdlg .pa:hover,#fdlg .pa:focus-visible{text-decoration-color:var(--eu);background:color-mix(in srgb,var(--eu) 8%,transparent);border-radius:3px}
+#fdlg .ptl{font-size:13.5px;margin:2px 0 4px}
+#fdlg .pm{font-size:12.5px;color:var(--mute)}
+#fdlg .rt{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
+#fdlg .rt.p{background:var(--eu);color:#fff}#fdlg .rt.t{background:var(--mute);color:#fff}#fdlg .rt.a{background:var(--off);color:var(--ink)}
+
+.kpl{list-style:none;margin:6px 0 2px;padding:0;font-size:12.5px;line-height:1.45}.kpl li{padding:2px 0 2px 10px;position:relative}.kpl li::before{content:'';position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:50%;background:var(--mute)}.kpl b{color:var(--ink);font-weight:800;margin-right:2px}
+.knr{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:nowrap;gap:8px}.kpl li.ys,.kpl li.ys b{color:var(--ys)}.ku span.ysn,.ysn{display:inline;font-size:inherit;color:var(--ys);font-weight:900}
+.pst{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;background:var(--eu);color:#fff;font-size:.72em;font-weight:900;margin-left:4px;vertical-align:.08em;line-height:1}
+.kps{font-size:12px;line-height:1.25;color:var(--mute);opacity:.75;font-weight:500;margin-left:auto;text-align:right;padding-bottom:3px}
+.kpr{font-size:13px;color:var(--mute)}.kpr b{color:var(--eu);font-size:15px;font-weight:900}.kpr span{font-size:12px}
+#fdlg li.grp{padding:12px 0 4px;border-bottom:2px solid var(--ink);font-weight:900;font-size:13.5px}
+#fdlg li.grp.p{color:var(--eu)}#fdlg li.grp.t,#fdlg li.grp.a{color:var(--mute);border-bottom-color:var(--off)}
+#fdlg .pu{font-size:13px;margin-top:3px}#fdlg .pu b{font-size:12px;color:var(--mute);margin-right:4px}#fdlg .pu span{color:var(--mute)}
+.pb{grid-template-columns:max-content minmax(0,1fr);gap:6px 12px;align-items:center}.pb .pr{display:contents}.pb .pr .n{font-size:13.5px}.pb .pr .n{text-align:right;font-weight:700;white-space:normal;max-width:21em;line-height:1.3}.pb .pr .n .pn{font-size:11px;font-weight:500;color:var(--mute);margin-left:5px;display:inline-block;min-width:4.2em;text-align:left}@media(max-width:640px){.pb{grid-template-columns:minmax(0,1fr);row-gap:2px}.pb .pr .n{text-align:left;white-space:normal;margin-top:6px}}
+.lead{margin:-14px 0 -16px;font-size:16.5px;line-height:1.6;font-weight:500;color:var(--ink);text-align:left;word-break:keep-all;text-wrap:pretty}
+.lead b{font-weight:900;color:var(--eu)}
+.gh{font-size:15px;font-weight:900;color:var(--ink);padding-left:8px;border-left:4px solid var(--eu);line-height:1.2}
+.inote{margin:-20px 2px -12px;font-size:12px;line-height:1.5;color:var(--mute);word-break:keep-all}
+.ib li.lsub{padding-left:10px}.ib li.lsub::before{display:none}
+.ysub{font-size:.78em;font-weight:500;color:var(--mute);margin-left:2px}
+.lf-txt .fn1{padding-left:33px;text-indent:-19px}.lf-txt .fn2{padding-left:42px;text-indent:-12px}.lf-txt .w .mk{display:inline-block;width:19px;text-indent:0;margin:0;padding:0}.lf-txt .w .mk2{display:inline-block;width:12px;text-indent:0;margin:0;padding:0}
+.lf-top .lf-txt p{margin:0 0 1px;line-height:1.4}
+.dnav{margin:-8px 0 0;padding:0 clamp(16px,3vw,28px) 8px;text-align:right;font-size:13px;font-weight:700}.dnav a{color:var(--eu);text-decoration:none}.dnav a:hover{text-decoration:underline}
+.hook{display:flex;align-items:center;gap:10px;background:#ffcc00;color:#0b1f5c;padding:11px clamp(16px,3.5vw,36px);border-bottom:1px solid #e6b800;font-size:clamp(15px,1.9vw,18px);font-weight:700;word-break:keep-all}.hook b{font-weight:900}.hook .hk{flex:none;width:8px;height:8px;border-radius:50%;background:#0b1f5c}
+.webmark{display:none;position:absolute;right:clamp(16px,3vw,28px);bottom:16px;align-items:center;gap:7px;background:#ffcc00;color:#0b1f5c;border-radius:999px;padding:8px 18px 8px 14px;font-size:14.5px;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.2);white-space:nowrap}.webmark svg{width:19px;height:19px;flex:none}html.mail .webmark{display:flex}
+.svcban{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#e9edfb;border:1px solid #c9d3f3;border-radius:10px;padding:6px clamp(14px,2.4vw,24px);margin:0 0 8px;font-size:13.5px}.svc-t{margin:0 auto 0 0;font-weight:500;color:#1b2a5e;word-break:keep-all}.svc-t b{font-weight:800;color:var(--eu)}.svc-l{display:flex;gap:8px;flex-wrap:wrap}.svc-b{display:inline-flex;align-items:baseline;gap:5px;padding:3px 13px;background:#fff;border:1.2px solid var(--eu);border-radius:999px;line-height:1.3;white-space:nowrap}.svc-b b{font-size:13.5px;font-weight:800;color:var(--eu)}.svc-b small{font-size:11.5px;color:var(--mute)}@media(max-width:480px){.svc-l{gap:6px}.svc-b{padding:3px 10px}.svc-b small{display:none}}
+.mshow{display:none}html.mail .mhide{display:none}html.mail .mshow{display:inline;margin:0;padding:0}html.mail .lf .lf-txt span.mshow{margin:0}html.mail button.kn{border-bottom:0;cursor:default}html.mail .dnav{display:none}html.mail .lf a{color:inherit;text-decoration:none}
+/* 2026-12-15 과제 수 버튼 강조 */button.kn{display:inline-flex;align-items:baseline;gap:2px;background:var(--eu);color:#fff;padding:5px 14px 6px;border-radius:999px;font-size:26px;cursor:pointer;box-shadow:0 2px 6px color-mix(in srgb,var(--eu) 35%,transparent);transition:transform .12s,box-shadow .12s}button.kn small{color:var(--star);font-size:13px;font-weight:800;margin-left:3px}button.kn small .mhide{color:#fff}button.kn:hover,button.kn:focus-visible{transform:translateY(-1px);box-shadow:0 4px 10px color-mix(in srgb,var(--eu) 45%,transparent);background:color-mix(in srgb,var(--eu) 85%,#000)}
+/* 2026-12-16 분야별 카드 색(detail과 같은 팔레트) */.kb .kbx:nth-child(1){--ac:#2f6fd1}.kb .kbx:nth-child(2){--ac:#d0476f}.kb .kbx:nth-child(3){--ac:#1f9a74}.kb .kbx:nth-child(4){--ac:#0e8fa8}.kb .kbx:nth-child(5){--ac:#7d4fc4}.kb .kbx:nth-child(6){--ac:#4b55c9}.kb .kbx:nth-child(7){--ac:#5f8f12}.kb .kbx:nth-child(8){--ac:#c27a10}.kb .kbx:nth-child(9){--ac:#d9582a}.kb .kbx{background:color-mix(in srgb,var(--ac) 8%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 22%,transparent);border-top:4px solid var(--ac)}.kb .kbx .kt{color:var(--ac)}.kb .kbx .kt span{background:var(--ac);color:#fff}.kb .kbx .kic{stroke:var(--ac)}.kb .kbx .kpl li::before{background:var(--ac)}.kb .kbx button.kn{background:var(--ac);box-shadow:0 2px 6px color-mix(in srgb,var(--ac) 35%,transparent)}.kb .kbx button.kn:hover,.kb .kbx button.kn:focus-visible{background:color-mix(in srgb,var(--ac) 85%,#000);box-shadow:0 4px 10px color-mix(in srgb,var(--ac) 45%,transparent)}.kb .kbx button.kn small{color:#fff;opacity:.92}.kb .kbx .ku{border-top-color:color-mix(in srgb,var(--ac) 35%,transparent)}/* 2026-12-16 서비스 링크 */a.svc-b{text-decoration:none;color:inherit;cursor:pointer;transition:background .12s}a.svc-b:hover,a.svc-b:focus-visible{background:color-mix(in srgb,var(--eu) 8%,#fff);outline:none}a.svc-b:hover b{text-decoration:underline}/* 2026-12-16 섹션별 더 자세히 보기 */a.more{margin-left:auto;align-self:center;flex:none;display:inline-flex;align-items:center;padding:3px 11px;border:1.2px solid var(--eu);border-radius:999px;font-size:12.5px;font-weight:800;color:var(--eu);text-decoration:none;white-space:nowrap;line-height:1.4;background:var(--card)}a.more:hover,a.more:focus-visible{background:var(--eu);color:#fff;outline:none}.more-r{margin:6px 0 0;text-align:right}.kfh{align-items:center}html.mail a.more,html.mail .more-r{display:none}/* 2026-12-16 € 과제 이름 앞 */.kpl li{padding-left:10px}.kpl li::before{display:none}.kpl li>.pst:first-child{position:absolute;left:-5px;top:.42em;margin:0}/* 2026-12-16 카드 오른쪽 여백·단어 단위 줄바꿈 */.kb .kbx{padding-right:10px}.kb .kbx .kpl li,.kb .kbx .ku{word-break:keep-all;overflow-wrap:break-word}/* 2026-12-16 더 자세히 보기 강조색(하늘색) */a.more{background:#d9ecfb;border-color:#9fcbef;color:#0b4aa2;box-shadow:none}a.more:hover,a.more:focus-visible{background:var(--eu);border-color:var(--eu);color:#fff}/* 2026-12-16 섹션1 더 자세히 보기 위로 */.more-r{margin:-10px 0 -14px}</style>
+</head>
+<body>
+<script>if(/[?&]mail\b/.test(location.search))document.documentElement.classList.add("mail")</script>
+<main class="poster">
+  <div class="svcban" role="note" aria-label="도서관 연구지원 서비스"><p class="svc-t">도서관 <b>맞춤형 연구지원 서비스</b></p><div class="svc-l"><a class="svc-b" href="https://yonsei.kr.libguides.com/trendreport" target="_blank" rel="noopener"><b>연구동향분석서비스</b><small>전임 교원</small></a><a class="svc-b" href="https://yonsei.kr.libguides.com/research911_Topic" target="_blank" rel="noopener"><b>Research 911</b><small>박사과정</small></a></div></div>
+  <header class="mast">
+    <div class="webmark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L4.4 15a1.6 1.6 0 0 1 2.4-2.1L9 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>웹페이지에서 자세히 보기 ↗</span></div>
+
+    <img class="mlogo" src="lib_logo_white.png" alt="연세대학교 학술문화처 도서관">
+    <p class="kick">Yonsei Research Snapshot#6</p>
+    <h1>한눈에 살펴보는 연구동향</h1>
+    <p class="sub">Korea in <em>Horizon Europe</em><svg class="eus" viewBox="-110 -110 220 220" aria-hidden="true"><g id="ring"></g></svg></p>
+  </header>
+  <div class="hook"><span class="hk" aria-hidden="true"></span><span>넓어진 유럽 연구 무대, <b>2028년을 향한 준비는 지금부터</b></span></div>
+
+  <div class="body">
+    <p class="lead">한국의 준회원국 가입으로 확대된 유럽 공동연구의 기회!<br>EU 최대 연구지원 프로그램인 <b>Horizon Europe</b>의 주요 내용과 우리나라의 참여 현황을 살펴봅니다.</p>
+    <p class="more-r"><a class="more" href="detail.html#p1">더 자세히 보기 ›</a></p>
+    <section class="intro" aria-label="왜 Horizon Europe인가">
+      <div class="ib">
+        <div class="it">Horizon Europe란?</div>
+        <div class="iv">935<small>억 유로</small></div>
+        <ul><li>EU 연구혁신 프레임워크 프로그램(FP9<sup>*</sup>)</li><li>2021–27년 <b>935억 유로</b>(약 130조 원) 지원</li><li>전세계 188개국 · 36,000여 개 기관이 24,300여 과제참여</li></ul>
+      </div>
+      <div class="ib k">
+        <div class="it">2025년 준회원국 가입</div>
+        <div class="iv">연구비 수혜 자격 획득</div>
+        <ul><li>EU 비회원국은 EU 연구비 지원 대상에서 제외</li><li>한국은 준회원국으로 <b>Pillar II</b> 영역에서 EU&nbsp;기관처럼 연구비 직접 수령 · 과제 주관 가능</li></ul>
+      </div>
+      <div class="ib">
+        <div class="it">앞으로의 Horizon</div>
+        <div class="iv">1,750<small>억 유로 (논의 중)</small></div>
+        <ul><li>차기 프로그램 FP10<sup>*</sup>은 2028년부터 7년간 시행 예정이며, 연구지원은 기존의 <b>2배 규모</b>로 논의 진행 중</li><li>에너지·청정기술, 생명공학·보건, 디지털, 우주·안보 등 전략 분야 중심으로 개편 논의 중</li></ul>
+      </div>
+    </section>
+    <p class="inote">* Framework Programme for Research and Innovation(EU 연구혁신 프레임워크 프로그램)으로, FP9은 2021–2027년, FP10은 2028–2034년 시행</p>
+
+    <section class="panel" aria-label="한국의 Horizon 참여 현황">
+      <div class="ph">한국의 Horizon 참여 현황<span class="ysub">(2025–2027년 시작 과제)</span><a class="more" href="detail.html#p2">더 자세히 보기 ›</a></div>
+      <p class="why">Horizon Europe는 3개 사업 영역(Pillar)으로 구성되며, 한국은 Pillar II 영역에서 준회원국 자격으로 참여할 수 있습니다. 2025–2027년 시작(예정) 과제를 분석한 결과, 한국은 총 <b>66개</b> 과제에 참여하며, 이 중 국내 대학이 참여한 과제는 <b>40개</b>로 집계되었습니다.</p>
+      <div class="hl">
+        <div><b class="big k">66<small>개 과제</small></b><span>한국 기관이 참여한 과제</span></div>
+        <div><b class="big k">2,068<small>만 유로</small></b><span>EU 지원금</span></div>
+      </div>
+      <div class="krgrid">
+      <div class="krl">
+        <div class="pd" role="img" aria-label="Horizon Europe 구조: Pillar I·II·III 세 기둥과 이를 가로지르는 횡단 영역. 한국 참여 과제 Pillar I 24, Pillar II 38, Pillar III 1, 횡단 영역 3">
+          <div class="pcol"><small>Pillar I</small><b>Excellent Science</b><span>기초연구, 연구자 교류·양성, 연구 인프라</span><em>24<i>개</i></em></div>
+          <div class="pcol k"><small>Pillar II</small><b>Global Challenges and European Industrial Competitiveness</b><span>보건·디지털·기후·에너지 등 사회 문제 해결을 위한 공동연구</span><em>38<i>개</i></em></div>
+          <div class="pcol"><small>Pillar III</small><b>Innovative Europe</b><span>혁신 기업·창업 지원</span><em>1<i>개</i></em></div>
+          <div class="pbase"><b>Widening Participation &amp; European Research Area</b><em>3<i>개</i></em><span class="pbx">/ 횡단 영역</span><span class="pbd">연구역량이 낮은 국가의 참여 확대와 유럽연구영역(ERA) 강화</span></div>
+        </div>
+        <div class="lg" style="margin-bottom:6px">숫자는 한국 기관이 참여한 과제 수(2025–2027년 시작)</div>
+      </div>
+      <div class="krr">
+        <div class="gh">기관 유형별 참여 과제 수(66개 과제)</div>
+        <div class="dn">
+          <svg viewBox="0 0 100 100" role="img" aria-label="대학 참여 40개, 연구소·기업 단독 26개"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--off)" stroke-width="16"/><circle cx="50" cy="50" r="40" fill="none" stroke="var(--star)" stroke-width="16" stroke-dasharray="152.3 251.3" transform="rotate(-90 50 50)"/><text x="50" y="49" text-anchor="middle" font-size="19" font-weight="900" fill="var(--ink)">66</text><text x="50" y="63" text-anchor="middle" font-size="9" fill="var(--mute)">개 과제</text></svg>
+          <ul><li><i style="background:var(--star)"></i><span>대학 참여 과제</span><b>40개</b></li><li><i style="background:var(--off)"></i><span>연구소·기업 단독 참여 과제</span><b>26개</b></li></ul>
+        </div>
+      </div>
+      <div class="krr">
+        <div class="gh">역할별 참여 비율(한국 기관 참여 83회)</div>
+        <div class="rb" title="participant 37회, associated partner 37회, third party 9회"><i style="flex:37;background:var(--eu);color:#fff">44.6%</i><i style="flex:37;background:var(--off)">44.6%</i><i style="flex:9;background:var(--mute);color:#fff">10.8%</i></div>
+        <div class="lg rl"><span><i style="background:var(--eu)"></i><span><b>participant</b><small>연구비 지원 O</small></span></span><span><i style="background:var(--off)"></i><span><b>associated partner</b><small>연구비 지원 X</small></span></span><span><i style="background:var(--mute)"></i><span><b>third party</b><small>기타</small></span></span></div>
+      </div>
+      </div>
+    </section>
+    <section class="panel" aria-label="한국 대학의 주요 연구 분야">
+      <div class="kf">
+        <div class="kfh"><b>한국 대학의 주요 연구 분야<span class="ysub">(2025–2027년 시작 과제)</span></b><a class="more" href="detail.html#p3">더 자세히 보기 ›</a></div>
+        <p class="why">Horizon Europe의 2025–2027년 시작 과제 중 한국 대학이 참여한 40개 과제의 주요 연구 분야는 다음과 같습니다.</p>
+        <div class="krl2"><span class="hint"><span class="mhide">숫자를 누르면 과제 목록이 열립니다 · </span><span class="pst">€</span> participant로 참여하여 연구비를 지원받는 과제</span></div>
+        <div class="kb">
+          <div class="kbx"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><div class="kt"><span>1</span>인공지능·컴퓨팅</div><div class="knr"><button type="button" class="kn" data-c="0" title="과제 목록 보기">6<small>개 과제<span class="mhide"> ›</span></small></button></div><ul class="kpl"><li class="ys"><span class="pst" title="연구비 지원 받음(participant)">€</span><b>CoAgent</b> 대규모 분산 생성형 AI 에이전트 컴퓨팅</li><li><span class="pst" title="연구비 지원 받음(participant)">€</span><b>f-inference</b> 파운데이션 모델 추론 효율화</li><li><b>BRAIN-CCC</b> 뉴로모픽 이온 신경망 소자</li><li><b>DIRECT</b> 극한 환경 협업 로봇의 분산 지능</li><li><b>HyperXAI</b> 설명가능 AI(XAI)의 수학적 기초</li><li><b>NFFC</b> 계산 가능성 이론의 새 연구 방향</li></ul><div class="ku"><span>참여 대학</span><span class="ysn">연세대</span> · KAIST · 서강대 · 서울대 · 세종대 · 한국공학대 · 한양대</div></div>
+          <div class="kbx"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-9-9.2C1.7 8.4 4 5 7.4 5c2 0 3.6 1.2 4.6 2.8C13 6.2 14.6 5 16.6 5 20 5 22.3 8.4 21 11.8 19 16.6 12 21 12 21z"/><path d="M5 12h4l1.5-3 3 6 1.5-3h4"/></svg><div class="kt"><span>2</span>의생명·의료기술</div><div class="knr"><button type="button" class="kn" data-c="1" title="과제 목록 보기">6<small>개 과제<span class="mhide"> ›</span></small></button></div><ul class="kpl"><li><span class="pst" title="연구비 지원 받음(participant)">€</span><b>AIM-SAFE</b> 안전한 임상 추론 멀티에이전트 AI</li><li><span class="pst" title="연구비 지원 받음(participant)">€</span><b>ELI-ALL</b> 소아 급성 림프모구 백혈병의 환경 원인 규명</li><li class="ys"><span class="pst" title="연구비 지원 받음(participant)">€</span><b>RESQ</b> 양자 센싱 기반 뇌 대사 영상</li><li class="ys"><b>EUcanAI</b> 암 진단·치료 AI 에이전트</li><li><b>IGNIDTE</b> 영상 유도 진단·치료</li><li><b>OMNIA</b> 난치암 멀티오믹스·나노의학·AI</li></ul><div class="ku"><span>참여 대학</span><span class="ysn">연세대(2건)</span> · KAIST · UNIST · 부산대 · 이화여대 · 국제암대학원대학교</div></div>
+          <div class="kbx"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><div class="kt"><span>3</span>기후·환경</div><div class="knr"><button type="button" class="kn" data-c="2" title="과제 목록 보기">7<small>개 과제<span class="mhide"> ›</span></small></button></div><ul class="kpl"><li><span class="pst" title="연구비 지원 받음(participant)">€</span><b>F-MAP</b> 불소계 온실가스(F-gas) 감축 평가·경로</li><li><span class="pst" title="연구비 지원 받음(participant)">€</span><b>POSEIDON</b> 위성 영상 기반 해양·연안 오염 탐지</li><li><span class="pst" title="연구비 지원 받음(participant)">€</span><b>Razorege</b> 기후 극한 예측용 지역 해양 고해상도 모델</li><li><b>NEWPATHWAYS</b> 파리협정 목표를 위한 공정한 탄소감축 경로 설계</li><li><b>ProMeSD</b> 토양 가뭄 속 미생물 DNA 메틸화</li><li><b>WATERDEAL</b> 데이터·AI 기반 지속가능 수자원 관리</li><li><b>CIRCLE</b> 재활용 원료 저탄소 콘크리트</li></ul><div class="ku"><span>참여 대학</span>서울대(2건) · KAIST · 가천대 · 부산대 · 서울시립대 · 전북대 · 조선대</div></div>
+          <div class="kbx"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3c0 6 10 6 10 12s-10 0-10 6M17 3c0 6-10 6-10 12s10 0 10 6"/><path d="M8.5 7h7M8.5 17h7"/></svg><div class="kt"><span>4</span>바이오·생명공학·감염병</div><div class="knr"><button type="button" class="kn" data-c="3" title="과제 목록 보기">4<small>개 과제<span class="mhide"> ›</span></small></button></div><ul class="kpl"><li><span class="pst" title="연구비 지원 받음(participant)">€</span><b>BREATH</b> 대식세포 유전체 편집으로 폐섬유화 재생</li><li><b>BIOCOCOMER</b> 생체분자 응축체의 의학·농업 활용</li><li><b>EVADERE</b> 항생제 내성 대응 백신 설계</li><li><b>FLAMR</b> 연합학습 기반 항생제 내성 감시</li></ul><div class="ku"><span>참여 대학</span>충남대(2건) · 경상국립대 · 서울대</div></div>
+          <div class="kbx"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5M10.5 19c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/></svg><div class="kt"><span>5</span>사회·인문</div><div class="knr"><button type="button" class="kn" data-c="4" title="과제 목록 보기">5<small>개 과제<span class="mhide"> ›</span></small></button></div><ul class="kpl"><li class="ys"><span class="pst" title="연구비 지원 받음(participant)">€</span><b>QUEST</b> EU의 관계적·개방형 전략 자율성(open strategic autonomy)</li><li class="ys"><b>GENPOLAR</b> 온라인 혐오 표현·의견 양극화의 생성 메커니즘</li><li class="ys"><b>OSIRIS-EU</b> 사회적 영향을 위한 Open Science 인력 교류</li><li><b>GLo2gether</b> 지방정부 간 협력 거버넌스</li><li><b>RHEAL</b> 종교와 치유, 참여형 연구방법</li></ul><div class="ku"><span>참여 대학</span><span class="ysn">연세대(3건)</span> · 아주대 · 인천대</div></div>
+          <div class="kbx"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 9l7 10"/><path d="M12 9V5"/><path d="M8.5 4.5a5 5 0 0 1 7 0M6 2a8.5 8.5 0 0 1 12 0"/></svg><div class="kt"><span>6</span>통신·양자·항법</div><div class="knr"><button type="button" class="kn" data-c="5" title="과제 목록 보기">3<small>개 과제<span class="mhide"> ›</span></small></button></div><ul class="kpl"><li><span class="pst" title="연구비 지원 받음(participant)">€</span><b>AGNES</b> 대체 위성항법(A-PNT)·GBAS 항법 고도화</li><li><span class="pst" title="연구비 지원 받음(participant)">€</span><b>QuoUSKWe</b> EU–한국 양자컴퓨팅 소프트웨어·응용</li><li><b>ANCHOR</b> 광·무선 융합 차세대 네트워크</li></ul><div class="ku"><span>참여 대학</span>KAIST · 국민대 · 인천대</div></div>
+          <div class="kbx"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11"/><path d="M12 13C12 8 8 6 4 6c0 4 3 7 8 7zM12 11c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg><div class="kt"><span>7</span>농식품·바이오경제</div><div class="knr"><button type="button" class="kn" data-c="6" title="과제 목록 보기">3<small>개 과제<span class="mhide"> ›</span></small></button></div><ul class="kpl"><li><span class="pst" title="연구비 지원 받음(participant)">€</span><b>BIG-ALGAE</b> 대형 해조류 생산 시스템 혁신</li><li><span class="pst" title="연구비 지원 받음(participant)">€</span><b>FIT4CEA</b> 제어환경 스마트 시설농업</li><li><b>PackAhead</b> AI 활용 셀룰로스 친환경 포장재</li></ul><div class="ku"><span>참여 대학</span>겐트대 글로벌캠퍼스 · 서울대 · 인천대</div></div>
+          <div class="kbx"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg><div class="kt"><span>8</span>기초과학·첨단공학</div><div class="knr"><button type="button" class="kn" data-c="7" title="과제 목록 보기">2<small>개 과제<span class="mhide"> ›</span></small></button></div><ul class="kpl"><li><b>GWCats</b> 중력파와 은하 관측으로 우주 팽창 속도 측정</li><li><b>MONUGEO</b> 지반재해 고정밀 수치 시뮬레이션</li></ul><div class="ku"><span>참여 대학</span>KAIST · 서울과기대 · 서울대</div></div>
+          <div class="kbx"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4"/><path d="M11 8.5 8.5 12.5h4L10 16"/></svg><div class="kt"><span>9</span>에너지·배터리</div><div class="knr"><button type="button" class="kn" data-c="8" title="과제 목록 보기">4<small>개 과제<span class="mhide"> ›</span></small></button></div><ul class="kpl"><li><span class="pst" title="연구비 지원 받음(participant)">€</span><b>OPTIMICE</b> 추운 지역 풍력 발전의 지능형 제어·모니터링</li><li><b>EMERGY</b> 에너지 전환용 기능성 고분자 소재 트위닝</li><li><b>Exchange-Wind</b> 부유식 해상풍력 실험·계산 평가</li><li><b>WITE</b> 풍력 터빈 블레이드의 입자 침식</li></ul><div class="ku"><span>참여 대학</span>GIST · POSTECH · 고려대 · 서울대 · 아주대</div></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <footer class="lf">
+    <div class="lf-top">
+      <div class="lf-txt">
+        <p>본 자료는 <a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/horizon-dashboard" target="_blank" rel="noopener">Horizon Dashboard</a>, <a href="https://cordis.europa.eu/" target="_blank" rel="noopener">CORDIS</a>, 및 <a href="https://www1.k-erc.eu/" target="_blank" rel="noopener">한-EU 연구협력센터(KERC)</a>의 보고서를 바탕으로 작성되었습니다.</p>
+        <p><span class="w">o 데이터 기준일: 2026-12-11</span></p>
+        <p><span class="w">o 참고사항</span></p>
+<p class="fn1"><span class="w"><span class="mk">①</span>2026~27년 시작 과제는 확정이 완료되지 않아 데이터가 누락되었을 수 있으며, 협약이 해지된(TERMINATED) 과제는 집계에서 제외했습니다.</span></p>
+<p class="fn1"><span class="w"><span class="mk">②</span>CORDIS에 다른 유형으로 등록된 기관은 다음과 같이 수정하여 분류하였습니다.</span></p>
+<p class="fn2"><span class="w"><span class="mk2">*</span>가천대 산학협력단·겐트대 글로벌캠퍼스·국민대 산학협력단·서울과학기술대학교·충남대 산학협력단 → 대학, KIST → 연구소</span></p>
+<p class="fn1"><span class="w"><span class="mk">③</span>Horizon Europe 예산 935억 유로는 EU 집행위원회 <a href="https://research-and-innovation.ec.europa.eu/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe_en" target="_blank" rel="noopener">Horizon Europe 페이지</a>를 기준으로 하며, EU 다년 재정계획(MFF) 중간 검토(MTR) 이후의 금액입니다.</span></p>
+      </div>
+    </div>
+    <div class="lf-bar">
+      <span><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10v7M12 7v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i>학술정보서비스팀</span>
+      <span><i><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg></i>(02) 2123-6322</span>
+      <span><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></i>research1@yonsei.ac.kr</span>
+    </div>
+  </footer>
+</main>
+<dialog id="fdlg" aria-labelledby="fdlgt"><header><b id="fdlgt"></b><span id="fdlgn"></span><button type="button" aria-label="닫기" onclick="this.closest('dialog').close()">×</button></header><ol id="fdlgl"></ol></dialog>
+<script>
+{
+const FD=[["인공지능·컴퓨팅", [{"a": "CoAgent", "t": "Cognitive Computing Continuum for Large-Scale Distributed GenAI Agents", "y": "2026–2029", "g": "Digital, Industry and Space", "r": "participant", "u": "https://cordis.europa.eu/project/id/101297191", "un": ["서울대", "연세대"], "ot": []}, {"a": "f-inference", "t": "Efficient Foundation Model Inference Across the Computing Continuum", "y": "2026–2029", "g": "Digital, Industry and Space", "r": "participant", "u": "https://cordis.europa.eu/project/id/101298393", "un": ["한국공학대"], "ot": []}, {"a": "BRAIN-CCC", "t": "Brain-inspired Resistive Artificial Ionic Neural Networks based on Crossbar-arrays of Conic Channels", "y": "2026–2028", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101206265", "un": ["서강대"], "ot": []}, {"a": "DIRECT", "t": "DIRECT: Distributed Intelligence for REsilient Collaborative roboTics in Extreme Environments", "y": "2026–2030", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101299316", "un": ["세종대"], "ot": []}, {"a": "HyperXAI", "t": "Hypercomplex Explainable AI: Mathematical Foundations for Trustworthy Models", "y": "2026–2030", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101300007", "un": ["한양대"], "ot": []}, {"a": "NFFC", "t": "New Frontiers for Computability", "y": "2026–2029", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101236610", "un": ["KAIST"], "ot": []}]], ["의생명·의료기술", [{"a": "AIM-SAFE", "t": "A Multi-Agent Framework for Safe, Specialised, and Adaptive Clinical Reasoning", "y": "2026–2030", "g": "Health", "r": "participant", "u": "https://cordis.europa.eu/project/id/101287214", "un": ["KAIST"], "ot": []}, {"a": "ELI-ALL", "t": "TOWARDS THE ELIMINATION OF ACUTE LYMPHOBLASTIC LEUKAEMIA IN CHILDREN THROUGH IDENTIFICATION OF THEIR ENVIRONMENTAL CAUSES", "y": "2026–2031", "g": "Health", "r": "participant", "u": "https://cordis.europa.eu/project/id/101289307", "un": ["이화여대", "국제암대학원대학교"], "ot": []}, {"a": "RESQ", "t": "Enhanced RESolution Quantum sensing for metabolic brain imaging", "y": "2026–2029", "g": "Digital, Industry and Space", "r": "participant", "u": "https://cordis.europa.eu/project/id/101297341", "un": ["연세대"], "ot": []}, {"a": "EUcanAI", "t": "European Unified Cancer diagnostics and treatment AI agent", "y": "2026–2030", "g": "EIC (혁신)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101306931", "un": ["연세대"], "ot": ["서울아산병원"]}, {"a": "IGNIDTE", "t": "Image-guided Diagnostics and Therapy - Novelty, Internationality and Excellence", "y": "2026–2031", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101261803", "un": ["UNIST"], "ot": []}, {"a": "OMNIA", "t": "OMNIA: Orchestrating Multi-Omic Nanomedicine Insights with AI and Spatial Biology–Driven Innovation and Training for Hard-to-Treat Cancers", "y": "2026–2030", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101299913", "un": ["부산대"], "ot": []}]], ["기후·환경", [{"a": "F-MAP", "t": "F-gas Mitigation Assessment and Pathways", "y": "2026–2029", "g": "Climate, Energy and Mobility", "r": "participant", "u": "https://cordis.europa.eu/project/id/101295796", "un": ["서울대"], "ot": []}, {"a": "POSEIDON", "t": "Pollution Observation from Space: Environmental Imaging for Detections in Oceans & Nearshore (POSEIDON)", "y": "2026–2029", "g": "Space, including Earth Observation", "r": "participant", "u": "https://cordis.europa.eu/project/id/101296478", "un": ["서울대"], "ot": ["한국해양과학기술원"]}, {"a": "Razorege", "t": "Regional ocean zooms, enhancements and hybrid methods for climate extremes and impacts at global and local scales", "y": "2027–2030", "g": "Climate, Energy and Mobility", "r": "participant", "u": "https://cordis.europa.eu/project/id/101296157", "un": ["부산대"], "ot": []}, {"a": "NEWPATHWAYS", "t": "NEW PATHWAYS FOR EQUITABLE CLIMATE ACTION IN LINE WITH THE PARIS AGREEMENT AND SUSTAINABLE DEVELOPMENT", "y": "2025–2028", "g": "Climate, Energy and Mobility", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101183367", "un": ["서울시립대", "KAIST"], "ot": []}, {"a": "ProMeSD", "t": "Prokaryotic DNA Methylation under Soil Drought", "y": "2027–2028", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101285182", "un": ["전북대"], "ot": []}, {"a": "WATERDEAL", "t": "Water Data Exchange and Advanced Learning for Sustainable Management", "y": "2026–2030", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101299840", "un": ["가천대"], "ot": []}, {"a": "CIRCLE", "t": "Concrete Innovation for Recycled Content and Low Environmental impact", "y": "2025–2029", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101235813", "un": ["조선대"], "ot": []}]], ["바이오·생명공학·감염병", [{"a": "BREATH", "t": "GENOME ENGINEERING OF MACROPHAGES TO MEDIATE REGENERATION OF THE FIBROTIC LUNG", "y": "2026–2030", "g": "Health", "r": "participant", "u": "https://cordis.europa.eu/project/id/101286746", "un": ["서울대"], "ot": ["서울대병원"]}, {"a": "BIOCOCOMER", "t": "BIOMOLECULAR CONDENSATES AND COACERVATES: FROM MEDICINE TO AGRICULTURE", "y": "2025–2028", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101182806", "un": ["경상국립대"], "ot": []}, {"a": "EVADERE", "t": "Enhanced VAccines DEsign against antimicrobial REsistance", "y": "2026–2029", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101223893", "un": ["충남대"], "ot": []}, {"a": "FLAMR", "t": "Federated Learning for Antimicrobial Resistance Surveillance", "y": "2026–2030", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101299901", "un": ["충남대"], "ot": []}]], ["사회·인문", [{"a": "QUEST", "t": "The European Union's Quest for a Relational Open Strategic Autonomy", "y": "2026–2030", "g": "Culture, creativity and inclusive society", "r": "participant", "u": "https://cordis.europa.eu/project/id/101288808", "un": ["연세대"], "ot": []}, {"a": "GENPOLAR", "t": "Uncovering the Generative Mechanisms of Hate Speech and Opinion Polarization in Online Communities", "y": "2027–2030", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101338810", "un": ["연세대"], "ot": []}, {"a": "OSIRIS-EU", "t": "OSIRIS-EU: Open Science inspiring Inclusive Research and Innovation towards Societal Impact in Europe", "y": "2026–2030", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101300127", "un": ["연세대"], "ot": []}, {"a": "GLo2gether", "t": "Governing Together: Local Government and the Dynamics of Collaboration", "y": "2026–2030", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101344776", "un": ["인천대"], "ot": []}, {"a": "RHEAL", "t": "Religion and Healing: Collaborative and Participatory Methodologies", "y": "2026–2029", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101236435", "un": ["아주대"], "ot": []}]], ["통신·양자·항법", [{"a": "AGNES", "t": "A-PNT and GBAS Navigation Enhanced Solutions", "y": "2026–2029", "g": "Climate, Energy and Mobility", "r": "participant", "u": "https://cordis.europa.eu/project/id/101286684", "un": ["KAIST"], "ot": []}, {"a": "QuoUSKWe", "t": "Quantum computing European Union-South Korea Working Team", "y": "2026–2029", "g": "Digital, Industry and Space", "r": "participant", "u": "https://cordis.europa.eu/project/id/101298343", "un": ["국민대"], "ot": []}, {"a": "ANCHOR", "t": "Advanced Network Connectivity using Harmonious Optical and Radio Technologies", "y": "2026–2029", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101227604", "un": ["인천대"], "ot": []}]], ["농식품·바이오경제", [{"a": "BIG-ALGAE", "t": "Bringing Innovation and Growth to macroALGAE production systems", "y": "2026–2030", "g": "Food, Bioeconomy Natural Resources, Agriculture and Environment", "r": "participant", "u": "https://cordis.europa.eu/project/id/101292802", "un": ["인천대"], "ot": []}, {"a": "FIT4CEA", "t": "Futureproof Innovations and Technologies for Controlled Environment Agriculture", "y": "2026–2030", "g": "Agriculture, Forestry and Rural Areas", "r": "participant", "u": "https://cordis.europa.eu/project/id/101287460", "un": ["서울대"], "ot": []}, {"a": "PackAhead", "t": "Sustainable cellulose-based flexible packaging powered by artificial intelligence, machine learning and digital technologies", "y": "2026–2030", "g": "Food, Bioeconomy Natural Resources, Agriculture and Environment", "r": "thirdParty", "u": "https://cordis.europa.eu/project/id/101287475", "un": ["겐트대 글로벌캠퍼스"], "ot": []}]], ["기초과학·첨단공학", [{"a": "GWCats", "t": "Gravitational wave cosmology with galaxy catalogs", "y": "2026–2030", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101299291", "un": ["서울과기대"], "ot": []}, {"a": "MONUGEO", "t": "Modern numerical methods for high-fidelity simulation of geohazards", "y": "2025–2029", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101182721", "un": ["서울대", "KAIST"], "ot": []}]], ["에너지·배터리", [{"a": "OPTIMICE", "t": "Optimising Wind Power through Intelligent Control and Monitoring in Cold Environments", "y": "2027–2030", "g": "Climate, Energy and Mobility", "r": "participant", "u": "https://cordis.europa.eu/project/id/101325951", "un": ["GIST"], "ot": []}, {"a": "EMERGY", "t": "TWINNING FOR EXCELLENCE IN SUSTAINABLE FUNCTIONAL POLYMER MATERIALS FOR INNOVATION IN ENERGY TRANSITION", "y": "2027–2029", "g": "Widening participation and spreading excellence", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101339720", "un": ["고려대"], "ot": []}, {"a": "Exchange-Wind", "t": "EXPERIMENTAL & COMPUTATIONAL HYBRID ASSESSMENT FOR RESILIENT, NEW GENERATION FLOATING WIND FARMS.", "y": "2026–2030", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101299898", "un": ["서울대"], "ot": []}, {"a": "WITE", "t": "Wind turbine blade erosion with particle-laden atmospheric flow", "y": "2025–2027", "g": "MSCA (연구자 교류·양성)", "r": "associatedPartner", "u": "https://cordis.europa.eu/project/id/101211141", "un": ["아주대", "POSTECH"], "ot": []}]]];
+const RLK={participant:['p','연구비 받는 참여'],thirdParty:['t','연계 참여'],associatedPartner:['a','연구비 없는 협력']};
+const fe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('button.kn').forEach(b=>b.addEventListener('click',()=>{const [c,its]=FD[+b.dataset.c];
+document.getElementById('fdlgt').textContent=c;document.getElementById('fdlgn').textContent=its.length+'개 과제 · 2025–27년 시작 · 한국 대학 참여';
+const GR=[['participant','연구비 받는 참여 (participant)'],['thirdParty','연계 참여 (third party)'],['associatedPartner','연구비 없는 협력 (associated partner)']];document.getElementById('fdlgl').innerHTML=GR.map(([r,lab])=>{const g=its.filter(x=>x.r===r);if(!g.length)return '';return `<li class="grp ${RLK[r][0]}">${lab} · ${g.length}개</li>`+g.map(x=>`<li><a class="pa" href="${x.u}" target="_blank" rel="noopener" title="CORDIS 과제 페이지 열기(새 창)">${fe(x.a)}</a><div class="ptl">${fe(x.t)}</div><div class="pm">${fe(x.g)} · ${x.y}</div><div class="pu"><b>참여 대학</b> ${fe(x.un.join(' · '))}${x.ot.length?` <span>· 함께 참여: ${fe(x.ot.join(' · '))}</span>`:''}</div></li>`).join('')}).join('');
+document.getElementById('fdlg').showModal();}));
+document.getElementById('fdlg').addEventListener('click',e=>{if(e.target.id==='fdlg')e.target.close()});
+
+
+const star=(cx,cy,r)=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.4:r;p.push((cx+rr*Math.cos(a)).toFixed(2)+','+(cy+rr*Math.sin(a)).toFixed(2))}return `<polygon points="${p.join(' ')}" fill="#ffcc00"/>`};
+document.getElementById('ring').innerHTML=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return star(80*Math.sin(a),-80*Math.cos(a),22)}).join('');
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
