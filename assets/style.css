@@ -1,7 +1,7 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
 
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --navy: #1f2b5b;
   --navy-ink: #ffffff;
   --brand: #d9e6f8;
@@ -16,21 +16,6 @@
   --link: #257de0;
   --radius: 10px;
   --font: "Pretendard", system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --navy: #141c3d;
-    --brand: #1b2740;
-    --brand-deep: #9cc0f5;
-    --page: #0b0b0b;
-    --surface: #191919;
-    --surface-2: #1f2430;
-    --text: #efefef;
-    --text-2: #9c9c9c;
-    --hair: #303030;
-    --link: #338ced;
-  }
 }
 
 * { box-sizing: border-box; }
@@ -96,7 +81,6 @@ footer.site a { color: #fff; }
 .banner h1 { font-size: clamp(40px, 6.2vw, 68px); font-weight: 900; line-height: 1.04; letter-spacing: -0.045em; color: var(--navy); }
 .banner h1 em { font-style: normal; color: var(--brand-deep); background: linear-gradient(transparent 68%, rgba(242,180,0,.55) 68%, rgba(242,180,0,.55) 92%, transparent 92%); padding: 0 .04em; }
 .banner .tc { margin: 0; padding-top: 16px; border-top: 2px solid var(--navy); }
-@media (prefers-color-scheme: dark) { .banner .kicker, .banner h1 { color: #e8eefb; } .banner .tc { border-top-color: #5d6b94; } }
 /* ---------- refined masthead ---------- */
 .banner .in { align-items: start; padding: 36px 24px 32px; }
 .banner .logo { align-self: start; margin-top: 2px; }
@@ -105,10 +89,8 @@ footer.site a { color: #fff; }
 .banner h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.12; letter-spacing: -0.035em; font-weight: 300; }
 .banner h1 em { background: none; padding: 0; font-weight: 800; letter-spacing: -0.04em; }
 .banner .tc { margin: 4px 0 0; padding-top: 16px; border-top: 1px solid rgba(31,43,91,.35); color: #2f3a5f; font-size: 15px; }
-@media (prefers-color-scheme: dark) { .banner .tc { color: #c9d2ea; border-top-color: rgba(232,238,251,.3); } }
 /* ---------- PC: page sits in a centered column, white outside ---------- */
 html { background: #fff; }
 body { max-width: 1168px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1 0 auto; width: 100%; }
 @media (min-width: 1200px) { body { box-shadow: 0 0 0 1px var(--hair), 0 10px 40px rgba(31,43,91,.08); } }
-@media (prefers-color-scheme: dark) { html { background: #000; } }
